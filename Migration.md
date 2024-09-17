@@ -287,21 +287,21 @@ There have been several changes to how you access data like field info, ball pre
   - ✨ `last_input` - The last controller input the player used.
   - ✨ `last_spectated` - If the player was the last one to be watched by a spectator
   - ✨ `accolades` - A list of the accolades (as strings) the player earned in the previous tick. Here are some examples of different accolades:
-  - `Win`, `Loss`, `TimePlayed`
-  - `Shot`, `Assist`, `Center`, `Clear`, `PoolShot`
-  - `Goal`, `AerialGoal`, `BicycleGoal`, `BulletGoal`, `BackwardsGoal`, `LongGoal`, `OvertimeGoal`, `TurtleGoal`
-  - `AerialHit`, `BicycleHit`, `BulletHit`, `JuggleHit`, `FirstTouch`, `BallHit`
-  - `Save`, `EpicSave`, `FreezeSave`
-  - `HatTrick`, `Savior`, `Playmaker`, `MVP`
-  - `FastestGoal`, `SlowestGoal`, `FurthestGoal`, `OwnGoal`
-  - `MostBallTouches`, `FewestBallTouches`, `MostBoostPickups`, `FewestBoostPickups`, `BoostPickups`
-  - `CarTouches`, `Demolition`, `Demolish`
-  - `LowFive`, `HighFive`
+    - `Win`, `Loss`, `TimePlayed`
+    - `Shot`, `Assist`, `Center`, `Clear`, `PoolShot`
+    - `Goal`, `AerialGoal`, `BicycleGoal`, `BulletGoal`, `BackwardsGoal`, `LongGoal`, `OvertimeGoal`, `TurtleGoal`
+    - `AerialHit`, `BicycleHit`, `BulletHit`, `JuggleHit`, `FirstTouch`, `BallHit`
+    - `Save`, `EpicSave`, `FreezeSave`
+    - `HatTrick`, `Savior`, `Playmaker`, `MVP`
+    - `FastestGoal`, `SlowestGoal`, `FurthestGoal`, `OwnGoal`
+    - `MostBallTouches`, `FewestBallTouches`, `MostBoostPickups`, `FewestBoostPickups`, `BoostPickups`
+    - `CarTouches`, `Demolition`, `Demolish`
+    - `LowFive`, `HighFive`
   - 🛠 `is_demolished` -> `demolished_timeout` - `-1` if the player is not demolished, otherwise the time remaining until the player respawns.
   - ⛔ `has_wheel_contact`, `jumped`, and `double_jumped` have been removed due to them not being needed anymore.
-  - `has_wheel_contact` is directly replaced by `air_state == AirState.OnGround`
-  - `jumped` is directly replaced by checking if `dodge_timeout` is **not** `-1`, which means that the car has jumped.
-  - `double_jumped` is not directly replaced by anything, but if `dodge_timeout` is `0` then the car either double jumped, dodged, or the time to do so has expired for the bot.
+    - `has_wheel_contact` is directly replaced by `air_state == AirState.OnGround`
+    - `jumped` is directly replaced by checking if `dodge_timeout` is **not** `-1`, which means that the car has jumped.
+    - `double_jumped` is not directly replaced by anything, but if `dodge_timeout` is `0` then the car either double jumped, dodged, or the time to do so has expired for the bot.
 - 🛠 `game_boosts` -> `boost_pad_states`
 - 🛠 `game_teams` -> `teams`
 - ⛔ `num_cars`, `num_boosts`, and `num_teams` have been removed due to them not being needed anymore.
