@@ -272,3 +272,83 @@ There have been several changes to how you access data like field info, ball pre
     - ✨ `BoostStrengthOption.Five`
   - 🛠 `gravity_option`
     - ✨ `GravityOption.Reverse`
+
+- 🛠 `GameTickPacket`
+  - 🛠 `game_cars` -> `players`
+    - 🛠 `PlayerInfo`
+      - ✨ `air_state` - The current state of the car in the air. Possible values are:
+        - `AirState.OnGround` - All 4 wheels are touching the ground.
+        - `AirState.Jumping` - Lasts while `jump` is being held by the player
+        - `AirState.DoubleJumping` - Lasts for ~13 ticks.
+        - `AirState.Dodging` - Lasts for the duration of the torque applied by the dodge, or ~79 ticks.
+        - `AirState.InAir` - The car is in the air, but not in any of the other states.
+      - ✨ `dodge_timeout` - `-1` when the a dodge/double jump is available for an infinite amount of time. This includes when the car in on the ground and when the car fell of a surface and didn't jump. Otherwise, it's the time remaining until the dodge/double jump expires and can no longer be used - `0` if a dodge/double jump is currently unavailable.
+      - ✨ `last_input` - The last controller input the player used.
+      - ✨ `last_spectated` - If the player was the last one to be watched by a spectator
+      - ✨ `accolades` - A list of the accolades (as strings) the player earned in the previous tick. Here are some examples of different accolades:
+        - `Win`, `Loss`, `TimePlayed`
+        - `Shot`, `Assist`, `Center`, `Clear`, `PoolShot`
+        - `Goal`, `AerialGoal`, `BicycleGoal`, `BulletGoal`, `BackwardsGoal`, `LongGoal`, `OvertimeGoal`, `TurtleGoal`
+        - `AerialHit`, `BicycleHit`, `BulletHit`, `JuggleHit`, `FirstTouch`, `BallHit`
+        - `Save`, `EpicSave`, `FreezeSave`
+        - `HatTrick`, `Savior`, `Playmaker`, `MVP`
+        - `FastestGoal`, `SlowestGoal`, `FurthestGoal`, `OwnGoal`
+        - `MostBallTouches`, `FewestBallTouches`, `MostBoostPickups`, `FewestBoostPickups`, `BoostPickups`
+        - `CarTouches`, `Demolition`, `Demolish`
+        - `LowFive`, `HighFive`
+      - 🛠 `is_demolished` -> `demolished_timeout` - `-1` if the player is not demolished, otherwise the time remaining until the player respawns.
+      - ⛔ `has_wheel_contact`, `jumped`, and `double_jumped` have been removed due to them not being needed anymore.
+        - `has_wheel_contact` is directly replaced by `air_state == AirState.OnGround`
+        - `jumped` is directly replaced by checking if `dodge_timeout` is **not** `-1`, which means that the car has jumped.
+        - `double_jumped` is not directly replaced by anything, but if `dodge_timeout` is `0` then the car either double jumped, dodged, or the time to do so has expired for the bot.
+  - 🛠 `game_boosts` -> `boost_pad_states`
+  - 🛠 `game_teams` -> `teams`
+  - ⛔ `num_cars`, `num_boosts`, and `num_teams` have been removed due to them not being needed anymore.
+    - The length of the lists `players`, `boost_pad_states`, and `teams` are now limited to the number of cars and boosts in the match. Iterating over the lists under the end is now the proper way to access all the data.
+  - 🛠 `ball` -> `balls` - `balls` is now a list, and RLBot officially supports multiple balls in a single match. However, there are also times in a normal game where this list has 0 items - it's recommended that this is checked for near the start of your logic, so your bot doesn't accidentally throw hundreds of errors.
+
+    ```python
+    def get_output(self, packet: GameTickPacket) -> ControllerState:
+        if len(packet.balls) == 0:
+            return ControllerState()
+
+        # Your logic here
+        # ...
+
+    ```
+
+    - 🛠 `BallInfo`
+      - ⛔ `drop_shot_info` has been removed due to RLBot not getting any dropshot data.
+      - 🛠 `collision_shape` -> `shape`
+
+        - Old `collision_shape` type:
+
+            ```python
+            class CollisionShape:
+                type: ShapeType
+                box: BoxShape
+                sphere: SphereShape
+                cylinder: CylinderShape
+            ```
+
+        - New `shape` type:
+
+            ```python
+            class CollisionShape:
+                item: Optional[BoxShape | SphereShape | CylinderShape]
+            ```
+
+  - 🛠 `game_info` - Several arguments have been replaced by `game_state_type`
+    - ⛔ `is_round_active`, `is_kickoff_pause`, and `is_match_ended`
+      - `is_round_active` is directly replaced by `game_state_type == GameStateType.Active`
+      - `is_kickoff_pause` is directly replaced by `game_state_type == GameStateType.Kickoff`
+      - `is_match_ended` is directly replaced by `game_state_type == GameStateType.Ended`
+    - ✨ `game_state_type` - The current state of the game. The options are:
+      - `GameStateType.Inactive` - The game is not running.
+      - `GameStateType.Countdown` - The 3.. 2.. 1.. countdown before the a kickoff.
+      - `GameStateType.Kickoff` - After the countdown, but before the game timer starts counting down again. Usually the timer resumes after the ball gets hit by a car.
+      - `GameStateType.Active` - Normal game play.
+      - `GameStateType.GoalScored` - A goal has been scored and the goal animation is playing.
+      - `GameStateType.Replay` - The goal replay is playing.
+      - `GameStateType.Paused` - The game is paused.
+      - `GameStateType.Ended` - The match finished and is on the end screen.
