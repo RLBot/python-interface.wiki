@@ -11,7 +11,299 @@ get the same data that RLBot would.
 
 To see how TOML works, check out the [TOML spec](https://toml.io/en/).
 
-todo: example of migrating `bot.cfg` to `bot.toml` and `appearance.cfg` to `loadout.toml`
+#### Bot & script config files
+
+There's a new naming convention for the toml files:
+
+- Config files that define bots MUST either be named `bot.toml` or end in `.bot.toml`. Here are examples of valid names:
+  - `bot.toml`
+  - `Necto.bot.toml`
+  - `atba.bot.toml`
+- Config files that define scripts MUST either be named `script.toml` or end in `.script.toml`. Here are examples of valid names:
+  - `script.toml`
+  - `tron.script.toml`
+  - `SCB.script.toml`
+
+It should also be noted that whatever prefixes the `.bot.toml`/`.script.toml` file name will not be used by anything in RLBot.
+
+Example of a `bot.toml` file that runs in a virtual environment:
+
+```toml
+[settings]
+name = "Necto"
+loadout_config = "loadout.toml"
+run_command = ".\\venv\\Scripts\\python bot.py"
+run_command_linux = "./venv/bin/python bot.py"
+logo_file = "necto_logo.png"
+
+[details]
+description = "Necto is the official RLGym community bot, trained using PPO with workers run by people all around the world."
+fun_fact = "Necto uses an attention mechanism, commonly used for text understanding, to support any number of players"
+source_link = "https://github.com/Rolv-Arild/Necto"
+developer = "Rolv, Soren, and several contributors"
+language = "rlgym"
+tags = ["1v1", "teamplay"]
+```
+
+Example of a `script.toml` file that runs in the global Python environment:
+
+```toml
+[settings]
+name = "Script Example"
+run_command = "python render.py"
+run_command_linux = "python3 render.py"
+logo_file = "logo.png"
+
+[details]
+description = "Script example"
+fun_fact = "This is just an example TOML!"
+source_link = ""
+developer = "The RLBot community"
+language = "python"
+tags = []
+```
+
+- `[settings]` - Used by both RLBot & the GUI
+  - `name` - The name of the bot/script.
+  - `loadout_config` - The path to the loadout file for the bot.
+  - `run_command` - The command to run the bot/script on Windows.
+  - `run_command_linux` - The command to run the bot/script on Linux.
+  - `logo_file` - The path to the logo file for the bot/script.
+- `[details]` - Used only by the GUI
+  - `description` - A description of the bot/script.
+  - `fun_fact` - A fun fact about the bot/script.
+  - `source_link` - A link to the source code of the bot/script.
+  - `developer` - The developer(s) of the bot/script.
+  - `language` - The language the bot/script is written in.
+  - `tags` - A list of tags that describe the bot/script. Possible tags:
+    - `1v1`
+    - `teamplay`
+    - `goalie` - Only add this tag if your bot only plays as a goalie; this directly contrasts with the teamplay tag!
+    - `hoops`
+    - `dropshot`
+    - `snow-day`
+    - `spike-rush`
+    - `heatseaker`
+    - `memebot`
+
+#### Loadout config files
+
+There's fewer differences between the `.toml` and `.cfg` files for loadouts - all of they keys have stayed the same, only the headers are differently named.
+
+- `[Bot Loadout]` -> `[blue_loadout]`
+- `[Bot Loadout Orange]` -> `[orange_loadout]`
+- `[Bot Paint Blue]` -> `[blue_loadout.paint]`
+- `[Bot Paint Orange]` -> `[orange_loadout.paint]`
+
+Example of a `loadout.toml` file:
+
+```toml
+[blue_loadout]
+# Primary Color selection
+team_color_id = 29
+# Secondary Color selection
+custom_color_id = 0
+# Car type (Octane, Merc, etc)
+car_id = 23
+# Type of decal
+decal_id = 6083
+# Wheel selection
+wheels_id = 1580
+# Boost selection
+boost_id = 35
+# Antenna Selection
+antenna_id = 0
+# Hat Selection
+hat_id = 0
+# Paint Type (for first color)
+paint_finish_id = 0
+# Paint Type (for secondary color)
+custom_finish_id = 0
+# Engine Audio Selection
+engine_audio_id = 6919
+# Car trail Selection
+trails_id = 3220
+# Goal Explosion Selection
+goal_explosion_id = 4118
+
+[orange_loadout]
+team_color_id = 69
+custom_color_id = 0
+car_id = 23
+decal_id = 6083
+wheels_id = 1580
+boost_id = 35
+antenna_id = 0
+hat_id = 0
+paint_finish_id = 1681
+custom_finish_id = 1681
+engine_audio_id = 5635
+trails_id = 3220
+goal_explosion_id = 4118
+
+[blue_loadout.paint]
+car_paint_id = 12
+decal_paint_id = 12
+wheels_paint_id = 12
+boost_paint_id = 12
+antenna_paint_id = 0
+hat_paint_id = 0
+trails_paint_id = 12
+goal_explosion_paint_id = 12
+
+[orange_loadout.paint]
+car_paint_id = 12
+decal_paint_id = 12
+wheels_paint_id = 12
+boost_paint_id = 12
+antenna_paint_id = 0
+hat_paint_id = 0
+trails_paint_id = 12
+goal_explosion_paint_id = 12
+```
+
+#### Automated conversion from v4 `cfg` to v5 `toml`
+
+Alternatively, to automate the conversion between the two formats, you can use the following Python script:
+
+```python
+from configparser import RawConfigParser
+from pathlib import Path
+from typing import Any
+
+import toml
+
+
+def cfg_to_dict(path: Path) -> dict[str, dict[str, str]]:
+    config = RawConfigParser()
+    config.read(path)
+
+    dict_config: dict[str, dict[str, str]] = {}
+    for section in config.sections():
+        dict_config[section] = {}
+        for key, value in config.items(section):
+            dict_config[section][key] = value
+
+    return dict_config
+
+
+def write_to_toml(path: Path, config: dict[str, dict[str, Any]]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        toml.dump(config, f)
+
+
+class Loadout:
+    def __init__(self, path: Path):
+        self.cfg_dict = cfg_to_dict(path)
+
+    def _convert_dict_section(self, old_name: str) -> dict[str, int]:
+        return {
+            key: int(value)
+            for key, value in self.cfg_dict[old_name].items()
+            if key not in {"primary_color_lookup", "secondary_color_lookup"}
+        }
+
+    def convert_to_toml(self) -> dict[str, dict[str, Any]]:
+        toml_dict: dict[str, dict[str, Any]] = {}
+
+        for section in self.cfg_dict.keys():
+            if section == "Bot Loadout":
+                toml_dict["blue_loadout"] = self._convert_dict_section(section)
+            elif section == "Bot Loadout Orange":
+                toml_dict["orange_loadout"] = self._convert_dict_section(section)
+            elif section == "Bot Paint Blue":
+                toml_dict["blue_loadout"]["paint"] = self._convert_dict_section(section)
+            elif section == "Bot Paint Orange":
+                toml_dict["orange_loadout"]["paint"] = self._convert_dict_section(
+                    section
+                )
+
+        return toml_dict
+
+    def write_to_toml(self, path: Path):
+        write_to_toml(path, self.convert_to_toml())
+
+
+class Bot:
+    def __init__(self, path: Path):
+        self.parent_path = path.parent
+        self.cfg_dict = cfg_to_dict(path)
+
+    def _convert_settings(self) -> dict[str, str]:
+        settings: dict[str, str] = {}
+
+        use_virtual_environment = False
+        python_file = ""
+
+        for key, value in self.cfg_dict["Locations"].items():
+            if key == "looks_config":
+                key = "loadout_config"
+                value = value.replace(".cfg", ".toml")
+            elif key == "use_virtual_environment":
+                use_virtual_environment = True
+                continue
+            elif key == "maximum_tick_rate_preference":
+                assert int(value) == 120, "Only 120 tick rate is supported"
+                continue
+            elif key == "python_file":
+                python_file = value
+                continue
+            elif key in {
+                "requirements_file",
+                "supports_early_start",
+                "supports_standalone",
+            }:
+                continue
+            settings[key] = value
+
+        if use_virtual_environment:
+            settings["run_command"] = ".\\venv\\Scripts\\python " + python_file
+            settings["run_command_linux"] = "./venv/bin/python " + python_file
+        else:
+            settings["run_command"] = "python " + python_file
+            settings["run_command_linux"] = "python3 " + python_file
+
+        return settings
+
+    def _convert_details(self) -> dict[str, str | list[str]]:
+        details: dict[str, str | list[str]] = {}
+
+        for key, value in self.cfg_dict["Details"].items():
+            if key == "tags":
+                details[key] = [tag.strip() for tag in value.split(",")]
+                continue
+            details[key] = value
+
+        return details
+
+    def convert_to_toml(self) -> dict[str, dict[str, Any]]:
+        toml_dict: dict[str, dict[str, Any]] = {}
+
+        toml_dict["settings"] = self._convert_settings()
+        toml_dict["details"] = self._convert_details()
+
+        return toml_dict
+
+    def write_to_toml(self, bot_path: Path):
+        config = self.convert_to_toml()
+        write_to_toml(bot_path, config)
+
+        old_loadout = config["settings"]["loadout_config"]
+        Loadout(self.parent_path / old_loadout.replace(".toml", ".cfg")).write_to_toml(
+            bot_path.parent / old_loadout
+        )
+
+```
+
+This script can then be used like this:
+
+```python
+from pathlib import Path
+
+bot = Bot(Path("necto.cfg"))
+bot.write_to_toml("necto.bot.toml")
+```
 
 ### 🛠 `main.py`
 
