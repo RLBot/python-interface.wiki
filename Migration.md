@@ -487,12 +487,12 @@ There have been several changes to how you access data like field info, ball pre
 ### 🛠 `BallPrediction`
 
 - ⛔ `num_slices` has been removed due to it not being needed anymore.
-  - The length of the list `slices` is now limited to the number of slices in the prediction. Iterating over the list under the end is now the proper way to access all the data.
+  - The length of the list `slices` is now limited to the number of slices in the prediction. Iterating over the list until the end is now the proper way to access all the data.
 
 ### 🛠 `FieldInfoPacket` -> `FieldInfo`
 
 - ⛔ `num_boosts` and `num_goals` have been removed due to them not being needed anymore.
-  - The length of the lists `boost_pads` and `goals` are now limited to the number of boosts and goals on the field. Iterating over the lists under the end is now the proper way to access all the data.
+  - The length of the lists `boost_pads` and `goals` are now limited to the number of boosts and goals on the field. Iterating over the lists until the end is now the proper way to access all the data.
 
 ### 🛠 `MatchSettings`
 
@@ -600,7 +600,7 @@ There have been several changes to how you access data like field info, ball pre
 - 🛠 `game_boosts` -> `boost_pads`
 - 🛠 `game_teams` -> `teams`
 - ⛔ `num_cars`, `num_boosts`, and `num_teams` have been removed due to them not being needed anymore.
-- The length of the lists `players`, `boost_pad_states`, and `teams` are now limited to the number of cars and boosts in the match. Iterating over the lists under the end is now the proper way to access all the data.
+- The length of the lists `players`, `boost_pad_states`, and `teams` are now limited to the number of cars and boosts in the match. Iterating over the lists until the end is now the proper way to access all the data.
 - 🛠 `ball` -> `balls` - `balls` is now a list, and RLBot officially supports multiple balls in a single match. However, there are also times in a normal game where this list has 0 items - it's recommended that this is checked for near the start of your logic, so your bot doesn't accidentally throw hundreds of errors.
 
   ```python
