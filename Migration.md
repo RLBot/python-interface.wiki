@@ -521,6 +521,8 @@ There have been several changes to how you access data like field info, ball pre
   game_map_upk = GAME_MAP_TO_UPK[random_map]
   ```
 
+  See [tests/run_forever.py](https://github.com/VirxEC/python-interface/blob/master/tests/run_forever.py) for a more complete example on running a match with a random map.
+
 - 🛠 `mutator_settings` - New options!
 
     Interested in what mutators go with what games modes? Check out [this list](https://github.com/VirxEC/python-interface/tree/master/tests/gamemodes)!
