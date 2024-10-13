@@ -35,6 +35,7 @@ loadout_config = "loadout.toml"
 run_command = ".\\venv\\Scripts\\python bot.py"
 run_command_linux = "./venv/bin/python bot.py"
 logo_file = "necto_logo.png"
+agent_id = "rolv-soren/necto"
 
 [details]
 description = "Necto is the official RLGym community bot, trained using PPO with workers run by people all around the world."
@@ -53,6 +54,7 @@ name = "Script Example"
 run_command = "python render.py"
 run_command_linux = "python3 render.py"
 logo_file = "logo.png"
+agent_id = "rlbot-community/script-example"
 
 [details]
 description = "Script example"
@@ -69,6 +71,8 @@ tags = []
   - `run_command` - The command to run the bot/script on Windows.
   - `run_command_linux` - The command to run the bot/script on Linux.
   - `logo_file` - The path to the logo file for the bot/script.
+  - `agent_id` - The static, unique id that is associated with this bot.
+    - Preferred format is `"author/bot-name"`
 - `[details]` - Used only by the GUI
   - `description` - A description of the bot/script.
   - `fun_fact` - A fun fact about the bot/script.
@@ -580,7 +584,10 @@ There have been several changes to how you access data like field info, ball pre
       - `AirState.DoubleJumping` - Lasts for ~13 ticks.
       - `AirState.Dodging` - Lasts for the duration of the torque applied by the dodge, or ~79 ticks.
       - `AirState.InAir` - The car is in the air, but not in any of the other states.
-    - ✨ `dodge_timeout` - `-1` when the a dodge/double jump is available for an infinite amount of time. This includes when the car in on the ground and when the car fell of a surface and didn't jump. Otherwise, it's the time remaining until the dodge/double jump expires and can no longer be used - `0` if a dodge/double jump is currently unavailable.
+    - ✨ `dodge_timeout` - A countdown, in seconds, until the dodge expires. Starts counting down after the car releases jump. `-1` otherwise.
+    - ✨ `has_dodged` - A compliment to `has_double_jumped`, this is `True` or `False` depending on if the player has dodged since it last touched the ground.
+    - ✨ `dodge_elapsed` - The time, in seconds, since the car last started dodging. Continues counting until the car lands on the ground.
+    - ✨ `dodge_dir` - The (-pitch, yaw + roll) of the car when on the first frame of it's dodge.
     - ✨ `last_input` - The last controller input the player used.
     - ✨ `last_spectated` - If the player was the last one to be watched by a spectator
     - ✨ `accolades` - A list of the accolades (as strings) the player earned in the previous tick. Here are some examples of different accolades:
@@ -595,10 +602,7 @@ There have been several changes to how you access data like field info, ball pre
       - `CarTouches`, `Demolition`, `Demolish`
       - `LowFive`, `HighFive`
     - 🛠 `is_demolished` -> `demolished_timeout` - `-1` if the player is not demolished, otherwise the time remaining until the player respawns.
-    - ⛔ `has_wheel_contact`, `jumped`, and `double_jumped` have been removed due to them not being needed anymore.
-      - `has_wheel_contact` is directly replaced by `air_state == AirState.OnGround`
-      - `jumped` is directly replaced by checking if `dodge_timeout` is **not** `-1`, which means that the car has jumped.
-      - `double_jumped` is not directly replaced by anything, but if `dodge_timeout` is `0` then the car either double jumped, dodged, or the time to do so has expired for the bot.
+    - ⛔ `has_wheel_contact` - this is directly replaced by `air_state == AirState.OnGround`
 - 🛠 `game_boosts` -> `boost_pads`
 - 🛠 `game_teams` -> `teams`
 - ⛔ `num_cars`, `num_boosts`, and `num_teams` have been removed due to them not being needed anymore.
