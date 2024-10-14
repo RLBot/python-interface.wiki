@@ -323,12 +323,12 @@ from rlbot.managers import Bot
 
 
 class MyBot(Bot):
-    def initialize_agent(self):
+    def initialize(self):
         """
         Called for all heaver initialization that needs to happen.
         Field info and match settings are fully loaded at this point, and won't return garbage data.
 
-        NOTE: `self.index` is not set at this point, and should not be used. `self.team` and `self.name` _are_ set with correct information.
+        `self.index` and `self.team` are also available.
         """
 
         # A little known feature of even v4,
@@ -365,8 +365,8 @@ There have been several changes to how you access data like field info, ball pre
 
     These variables can then be accessed like normal via `self.my_variable` and `self.counter`.
 
-    If you need to perform more complex initialization, it's recommended you use `initialize_agent` instead.
-- 🛠 `initialize_agent` - This method blocks the match from starting until it's finished running. All heavy initialization should be done here, as the purpose of the match not starting is to ensure that all bots had time to boot up and are ready to go.
+    If you need to perform more complex initialization, it's recommended you use `initialize` instead.
+- 🛠 `initialize` - This method blocks the match from starting until it's finished running. All heavy initialization should be done here, as the purpose of the match not starting is to ensure that all bots had time to boot up and are ready to go.
 - 🛠 `self.get_field_info()` -> `self.field_info` - Example:
 
   ```python
@@ -375,7 +375,7 @@ There have been several changes to how you access data like field info, ball pre
 
 
   class MyBot(Bot):
-      def initialize_agent(self):
+      def initialize(self):
           # Log a yellow warning if the number of boost pads is not 34 pads in a standard map!
           if len(self.field_info.boost_pads) != 34:
               self.logger.warning(
@@ -403,7 +403,7 @@ There have been several changes to how you access data like field info, ball pre
   class MyBot(Bot):
       gravity = -650
 
-      def initialize_agent(self):
+      def initialize(self):
           match self.match_settings.mutator_settings.gravity_option:
               case GravityOption.Low:
                   self.gravity /= 2
