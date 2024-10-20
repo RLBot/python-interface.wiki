@@ -640,17 +640,17 @@ There have been several changes to how you access data like field info, ball pre
           item: Optional[BoxShape | SphereShape | CylinderShape]
       ```
 
-- 🛠 `game_info` - Several arguments have been replaced by `game_state_type`
+- 🛠 `game_info` - Several arguments have been replaced by `game_status`
   - ⛔ `is_round_active`, `is_kickoff_pause`, and `is_match_ended`
-    - `is_round_active` is directly replaced by `game_state_type == GameStateType.Active`
-    - `is_kickoff_pause` is directly replaced by `game_state_type == GameStateType.Kickoff`
-    - `is_match_ended` is directly replaced by `game_state_type == GameStateType.Ended`
-  - ✨ `game_state_type` - The current state of the game. The options are:
-    - `GameStateType.Inactive` - The game is not running.
-    - `GameStateType.Countdown` - The 3.. 2.. 1.. countdown before the a kickoff.
-    - `GameStateType.Kickoff` - After the countdown, but before the game timer starts counting down again. Usually the timer resumes after the ball gets hit by a car.
-    - `GameStateType.Active` - Normal game play.
-    - `GameStateType.GoalScored` - A goal has been scored and the goal animation is playing.
-    - `GameStateType.Replay` - The goal replay is playing.
-    - `GameStateType.Paused` - The game is paused.
-    - `GameStateType.Ended` - The match finished and is on the end screen.
+    - `is_round_active` is directly replaced by `game_status == GameStatus.Active`
+    - `is_kickoff_pause` is directly replaced by `game_status == GameStatus.Kickoff`
+    - `is_match_ended` is directly replaced by `game_status == GameStatus.Ended`
+  - ✨ `game_status` - The current state of the game. The options are:
+    - `GameStatus.Inactive` - The game is not running.
+    - `GameStatus.Countdown` - The 3.. 2.. 1.. countdown before the a kickoff.
+    - `GameStatus.Kickoff` - After the countdown, but before the game timer starts counting down again. Usually the timer resumes after the ball gets hit by a car.
+    - `GameStatus.Active` - Normal game play.
+    - `GameStatus.GoalScored` - A goal has been scored and the goal animation is playing.
+    - `GameStatus.Replay` - The goal replay is playing.
+    - `GameStatus.Paused` - The game is paused.
+    - `GameStatus.Ended` - The match finished and is on the end screen.
