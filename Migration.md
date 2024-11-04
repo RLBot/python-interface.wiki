@@ -30,12 +30,12 @@ Example of a `bot.toml` file that runs in a virtual environment:
 
 ```toml
 [settings]
+agent_id = "rolv-soren/necto"
 name = "Necto"
-loadout_config = "loadout.toml"
+loadout_file = "loadout.toml"
 run_command = ".\\venv\\Scripts\\python bot.py"
 run_command_linux = "./venv/bin/python bot.py"
 logo_file = "necto_logo.png"
-agent_id = "rolv-soren/necto"
 
 [details]
 description = "Necto is the official RLGym community bot, trained using PPO with workers run by people all around the world."
@@ -50,11 +50,11 @@ Example of a `script.toml` file that runs in the global Python environment:
 
 ```toml
 [settings]
+agent_id = "rlbot-community/script-example"
 name = "Script Example"
 run_command = "python render.py"
 run_command_linux = "python3 render.py"
 logo_file = "logo.png"
-agent_id = "rlbot-community/script-example"
 
 [details]
 description = "Script example"
@@ -66,13 +66,13 @@ tags = []
 ```
 
 - `[settings]` - Used by both RLBot & the GUI
+  - `agent_id` - The static, unique id that is associated with this bot.
+    - Preferred format is `"author/bot-name"`
   - `name` - The name of the bot/script.
-  - `loadout_config` - The path to the loadout file for the bot.
+  - `loadout_file` - The path to the loadout file for the bot.
   - `run_command` - The command to run the bot/script on Windows.
   - `run_command_linux` - The command to run the bot/script on Linux.
   - `logo_file` - The path to the logo file for the bot/script.
-  - `agent_id` - The static, unique id that is associated with this bot.
-    - Preferred format is `"author/bot-name"`
 - `[details]` - Used only by the GUI
   - `description` - A description of the bot/script.
   - `fun_fact` - A fun fact about the bot/script.
@@ -242,7 +242,7 @@ class Bot:
 
         for key, value in self.cfg_dict["Locations"].items():
             if key == "looks_config":
-                key = "loadout_config"
+                key = "loadout_file"
                 value = value.replace(".cfg", ".toml")
             elif key == "use_virtual_environment":
                 use_virtual_environment = True
@@ -286,6 +286,7 @@ class Bot:
 
         toml_dict["settings"] = self._convert_settings()
         toml_dict["details"] = self._convert_details()
+        toml_dict["settings"]["agent_id"] = f"{toml_dict["details"]["author"]}/{toml_dict["settings"]["name"]}"
 
         return toml_dict
 
@@ -293,7 +294,7 @@ class Bot:
         config = self.convert_to_toml()
         write_to_toml(bot_path, config)
 
-        old_loadout = config["settings"]["loadout_config"]
+        old_loadout = config["settings"]["loadout_file"]
         Loadout(self.parent_path / old_loadout.replace(".toml", ".cfg")).write_to_toml(
             bot_path.parent / old_loadout
         )
@@ -459,7 +460,7 @@ There have been several changes to how you access data like field info, ball pre
 
     # ...
 
-    def handle_match_communication(
+    def handle_match_comm(
         self,
         index: int,
         team: int,
@@ -491,12 +492,12 @@ There have been several changes to how you access data like field info, ball pre
 ### 🛠 `BallPrediction`
 
 - ⛔ `num_slices` has been removed due to it not being needed anymore.
-   - The length of the list `slices` is now limited to the number of slices in the prediction. Iterating over the list until the end is now the proper way to access all the data.
+  - The length of the list `slices` is now limited to the number of slices in the prediction. Iterating over the list until the end is now the proper way to access all the data.
 
 ### 🛠 `FieldInfoPacket` -> `FieldInfo`
 
 - ⛔ `num_boosts` and `num_goals` have been removed due to them not being needed anymore.
-   - The length of the lists `boost_pads` and `goals` are now limited to the number of boosts and goals on the field. Iterating over the lists until the end is now the proper way to access all the data.
+  - The length of the lists `boost_pads` and `goals` are now limited to the number of boosts and goals on the field. Iterating over the lists until the end is now the proper way to access all the data.
 
 ### 🛠 `MatchSettings`
 
