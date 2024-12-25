@@ -489,8 +489,58 @@ There have been several changes to how you access data like field info, ball pre
     self.send_match_comm(b"15 bot_has_ball", team_only=True)
     ```
 
+### 🛠 Rendering
+
+- ✨ `draw_polyline_3d` should now be preferred as it allows more lines to be drawn per tick.
+- ✨ `TextHAlign` is for horizontal text alignment, and can be `Left`, `Center`, or `Right`
+- ✨ `TextVAlign` is for vertical text alignment, and can be `Top`, `Center`, or `Bottom`
+- ✨ `BallAnchor`/`CarAnchor` specifies a point offset from a ball or car on the field. In order words, a point that is relative to a ball's/car's position and orientation.
+  Note: Unless you want to track a different object, this will continuously update the position until the entity is removed. This means that you only have to re-render the line when, for example, a car is demo'd or when the ball is scored and the next kickoff starts.
+- ✨ `RenderAnchor` specifies either a `BallAnchor` or `CarAnchor` alongside `Vector3` that's relative to the center of the field.
+  Note: Useful if you want, for example, a string that follows a car around the field but is always `z=-100` under the car without the car's orientation being considered.
+- 🛠 `begin_rendering` is now REQUIRED to be called before 
+- 🛠 `draw_line_3d` is now defined as follows:
+  ```python
+  def draw_line_3d(
+      self,
+      start: flat.RenderAnchor | flat.BallAnchor | flat.CarAnchor | flat.Vector3,
+      end: flat.RenderAnchor | flat.BallAnchor | flat.CarAnchor | flat.Vector3,
+      color: flat.Color,
+  ): ...
+  ```
+- 🛠 `draw_string_3d` is now defined as follows:
+  ```python
+  def draw_string_3d(
+      self,
+      text: str,
+      anchor: flat.RenderAnchor | flat.BallAnchor | flat.CarAnchor | flat.Vector3,
+      scale: float,
+      foreground: flat.Color,
+      background: flat.Color = flat.Color(),
+      h_align: flat.TextHAlign = flat.TextHAlign.Left,
+      v_align: flat.TextVAlign = flat.TextVAlign.Top,
+  ): ...
+  ```
+  Note: `foreground` is the text color.
+- 🛠 `draw_string_2d` is now defined as follows:
+  ```python
+  def draw_string_2d(
+      self,
+      text: str,
+      x: float,
+      y: float,
+      scale: float,
+      foreground: flat.Color,
+      background: flat.Color = flat.Color(),
+      h_align: flat.TextHAlign = flat.TextHAlign.Left,
+      v_align: flat.TextVAlign = flat.TextVAlign.Top,
+  ): ...
+  ```
+  Note: x/y are now go from 0 to 1 (they aren't measure in pixels, pretending that the screen is 16:9 1080p). `foreground` is the text color.
+
 ### 🛠 `BallPrediction`
 
+- 🛠 Now 120 TPS instead of 60 TPS.
 - ⛔ `num_slices` has been removed due to it not being needed anymore.
   - The length of the list `slices` is now limited to the number of slices in the prediction. Iterating over the list until the end is now the proper way to access all the data.
 
