@@ -498,7 +498,10 @@ There have been several changes to how you access data like field info, ball pre
   Note: Unless you want to track a different object, this will continuously update the position until the entity is removed. This means that you only have to re-render the line when, for example, a car is demo'd or when the ball is scored and the next kickoff starts.
 - ✨ `RenderAnchor` specifies either a `BallAnchor` or `CarAnchor` alongside `Vector3` that's relative to the center of the field.
   Note: Useful if you want, for example, a string that follows a car around the field but is always `z=-100` under the car without the car's orientation being considered.
-- 🛠 `begin_rendering` is now REQUIRED to be called before 
+- 🛠 `begin_rendering` is now REQUIRED to be called before any rendering is done, and `end_rendering` must be called to send the registered renders to RLBot. You can specify a `group_id` when calling `begin_rendering`. A group of renders will persist in the game until another render group is sent with the same `group_id`.
+- 🛠 `clear_screen` has been renamed to `clear_render_group`
+- 🛠 `clear_all_touched_render_groups` has been renamed to `clear_all_render_groups`
+- 🛠 All colors defined within `Renderer` are now variables instead of functions
 - 🛠 `draw_line_3d` is now defined as follows:
   ```python
   def draw_line_3d(
