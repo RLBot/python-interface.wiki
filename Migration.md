@@ -537,6 +537,28 @@ There have been several changes to how you access data like field info, ball pre
   ): ...
   ```
   Note: x/y are now go from 0 to 1 (they aren't measure in pixels, pretending that the screen is 16:9 1080p). `foreground` is the text color.
+- 🛠 `draw_rect_2d` is now defined as follows:
+  ```python
+  def draw_rect_2d(
+      self,
+      x: float,
+      y: float,
+      width: float,
+      height: float,
+      color: flat.Color,
+      centered: bool = True,
+  ): ...
+  ```
+- 🛠 `draw_rect_3d` is now defined as follows:
+  ```python
+  def draw_rect_3d(
+      self,
+      anchor: flat.RenderAnchor | flat.BallAnchor | flat.CarAnchor | flat.Vector3,
+      width: float,
+      height: float,
+      color: flat.Color,
+  ): ...
+  ```
 
 ### 🛠 `BallPrediction`
 
