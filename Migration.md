@@ -327,9 +327,9 @@ class MyBot(Bot):
     def initialize(self):
         """
         Called for all heaver initialization that needs to happen.
-        Field info and match settings are fully loaded at this point, and won't return garbage data.
+        Field info (`self.field_info`) and match settings (`self.match_settings`) are fully loaded at this point, and won't return garbage data.
 
-        `self.index` and `self.team` are also available.
+        `self.index`, `self.team`, and `self.name` are also available.
         """
 
         # A little known feature of even v4,
