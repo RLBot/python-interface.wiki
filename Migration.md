@@ -336,7 +336,7 @@ class MyBot(Bot):
         # bots have a `logger` attribute that can be used to log messages.
         self.logger.info("Setting default values that require more match info!")
 
-    def get_output(self, packet: GameTickPacket) -> ControllerState:
+    def get_output(self, packet: GamePacket) -> ControllerState:
         """
         Where all the logic of your bot gets its input and returns its output.
         """
@@ -354,8 +354,16 @@ if __name__ == "__main__":
 
 There have been several changes to how you access data like field info, ball prediction, etc.
 
-- 🛠 `def __init__(self, name: str, team: int, index: int)` -> `def __init__(self)`
+- 🛠 `def __init__(self, name: str, team: int, index: int)` -> `def __init__(self, default_agent_id: Optional[str] = None)`
   - These variables are no longer known at this time.
+  - `default_agent_id` - Use this hardcoded value if the environment variable `RLBOT_AGENT_ID` is not set. This is useful when manually starting the bot, as only running `python bot.py` is required. If `None`, your bot will still require the environment variable `RLBOT_AGENT_ID`. An example of setting the default agent id:
+
+    ```python
+    if __name__ == "__main__":
+      # This is the entry point for the bot.
+      MyBot("author/bot-name").run()
+    ```
+
   - NOTE: This method is similar-ish to the "early start" of v4, but you probably shouldn't use it. If you want to define default variables, the following is more Pythonic:
 
     ```python
@@ -367,6 +375,17 @@ There have been several changes to how you access data like field info, ball pre
     These variables can then be accessed like normal via `self.my_variable` and `self.counter`.
 
     If you need to perform more complex initialization, it's recommended you use `initialize` instead.
+- 🛠 `run(self, *, wants_match_communications: bool=True, wants_ball_predictions: bool=True)`
+  - Consider setting these to `False` for machine learning bots that don't use these as input. Python doesn't just skip deserializing these packets, RLBotServer never sends them in the first place.
+  - Match comms may arrive with high frequency, and ball prediction packets tend to be on the larger side so this reduces latency and gives your bot more processing time.
+  - Example usage:
+
+    ```python
+    if __name__ == "__main__":
+      # This is the entry point for the bot.
+      MyBot().run(wants_match_communications=False, wants_ball_predictions=False)
+    ```
+
 - 🛠 `initialize` - This method blocks the match from starting until it's finished running. All heavy initialization should be done here, as the purpose of the match not starting is to ensure that all bots had time to boot up and are ready to go.
 - 🛠 `self.get_field_info()` -> `self.field_info` - Example:
 
@@ -385,7 +404,7 @@ There have been several changes to how you access data like field info, ball pre
                   "\n".join(map(str, self.field_info.boost_pads)),
               )
 
-      def get_output(self, packet: GameTickPacket) -> ControllerState:
+      def get_output(self, packet: GamePacket) -> ControllerState:
           return ControllerState()
 
 
@@ -394,7 +413,7 @@ There have been several changes to how you access data like field info, ball pre
 
   ```
 
-- 🛠 `self.get_match_settings()` -> `self.match_settings` - Example:
+- 🛠 `self.get_match_settings()` -> `self.match_config` - Example:
 
   ```python
   from rlbot.flat import *
@@ -405,17 +424,17 @@ There have been several changes to how you access data like field info, ball pre
       gravity = -650
 
       def initialize(self):
-          match self.match_settings.mutator_settings.gravity_option:
-              case GravityOption.Low:
+          match self.match_config.mutators.gravity:
+              case GravityMutator.Low:
                   self.gravity /= 2
-              case GravityOption.High:
+              case GravityMutator.High:
                   self.gravity *= 1.75
-              case GravityOption.Super_High:
+              case GravityMutator.SuperHigh:
                   self.gravity *= 5
-              case GravityOption.Reverse:
+              case GravityMutator.Reverse:
                   self.gravity *= -1
 
-      def get_output(self, packet: GameTickPacket) -> ControllerState:
+      def get_output(self, packet: GamePacket) -> ControllerState:
           return ControllerState()
 
 
@@ -433,7 +452,7 @@ There have been several changes to how you access data like field info, ball pre
       self,
       balls: dict[int, DesiredBallState] = {},
       cars: dict[int, DesiredCarState] = {},
-      game_info: Optional[DesiredGameInfoState] = None,
+      match_info: Optional[DesiredMatchInfo] = None,
       commands: list[ConsoleCommand] = [],
   )
   ```
@@ -486,6 +505,7 @@ There have been several changes to how you access data like field info, ball pre
     self.send_match_comm(b"", "What a save!")
 
     # Send "15 bot_has_ball" to only our team, with no message to print to the screen
+    # Unlike v4 which operated on an honor system, v5 will not send this message to the other team
     self.send_match_comm(b"15 bot_has_ball", team_only=True)
     ```
 
@@ -503,6 +523,7 @@ There have been several changes to how you access data like field info, ball pre
 - 🛠 `clear_all_touched_render_groups` has been renamed to `clear_all_render_groups`
 - 🛠 All colors defined within `Renderer` are now variables instead of functions
 - 🛠 `draw_line_3d` is now defined as follows:
+
   ```python
   def draw_line_3d(
       self,
@@ -511,7 +532,9 @@ There have been several changes to how you access data like field info, ball pre
       color: flat.Color,
   ): ...
   ```
+
 - 🛠 `draw_string_3d` is now defined as follows:
+
   ```python
   def draw_string_3d(
       self,
@@ -524,8 +547,10 @@ There have been several changes to how you access data like field info, ball pre
       v_align: flat.TextVAlign = flat.TextVAlign.Top,
   ): ...
   ```
+
   Note: `foreground` is the text color.
 - 🛠 `draw_string_2d` is now defined as follows:
+
   ```python
   def draw_string_2d(
       self,
@@ -539,8 +564,10 @@ There have been several changes to how you access data like field info, ball pre
       v_align: flat.TextVAlign = flat.TextVAlign.Top,
   ): ...
   ```
+
   Note: x/y are now go from 0 to 1 (they aren't measure in pixels, pretending that the screen is 16:9 1080p). `foreground` is the text color.
 - 🛠 `draw_rect_2d` is now defined as follows:
+
   ```python
   def draw_rect_2d(
       self,
@@ -552,7 +579,9 @@ There have been several changes to how you access data like field info, ball pre
       centered: bool = True,
   ): ...
   ```
+
 - 🛠 `draw_rect_3d` is now defined as follows:
+
   ```python
   def draw_rect_3d(
       self,
@@ -579,14 +608,14 @@ There have been several changes to how you access data like field info, ball pre
 - ✨ `auto_start_bots` - Whether or not RLBot should automatically start the bots & scripts. If set to `False`, they will not start until the user manually starts them - HOWEVER, the match will start IMMEDIATELY and will not wait for the bots to connect!
 - ✨ `script_configurations` - The scripts that are running in the match.
 - ✨ `freeplay` - Whether or not to start the match in Freeplay instead of a normal Exhibition match. May be useful for testing purposes.
-- ✨ `launcher` & `game_path` - How RLBot should start the game. The options are:
+- ✨ `launcher` & `launcher_arg` - How RLBot should start the game. The options are:
   - `Launcher.Steam` - Start the game through Steam.
-    - `game_path` does nothing
+    - `launcher_arg` does nothing
   - `Launcher.Epic` - Windows only - Start the game through the Epic Games Store.
-    - No `game_path` required anymore!
+    - No `launcher_arg` required anymore!
   - `Launcher.Custom` - Start the game through a custom method. Currently:
-    - `game_path = ""` - The game will not be started by RLBot.
-    - `game_path = "legendary"` - Start the game through the Epic Games Store via the Legendary launcher. **Required to use EGS on Linux.**
+    - `launcher_arg = ""` - The game will not be started by RLBot.
+    - `launcher_arg = "legendary"` - Start the game through the Epic Games Store via the Legendary launcher. **Required to use EGS on Linux.**
 - ⛔ `game_map` - Use `game_map_upk` instead. If you don't know the file names:
 
   ```python
@@ -603,51 +632,51 @@ There have been several changes to how you access data like field info, ball pre
 
   See [tests/run_forever.py](https://github.com/VirxEC/python-interface/blob/master/tests/run_forever.py) for a more complete example on running a match with a random map.
 
-- 🛠 `mutator_settings` - New options!
+- 🛠 `mutator_settings` -> `mutators` + new options!
 
     Interested in what mutators go with what games modes? Check out [this list](https://github.com/VirxEC/python-interface/tree/master/tests/gamemodes)!
 
   - ✨ `multi_ball`
-    - `MultiBall.One`
-    - `MultiBall.Two`
-    - `MultiBall.Four`
-    - `MultiBall.Six`
-  - ✨ `max_time_option`
-    - `MaxTimeOption.Default`
-    - `MaxTimeOption.Eleven_Minutes`
-  - ✨ `game_event_option`
-    - `GameEventOption.Default`
-    - `GameEventOption.Haunted`
-    - `GameEventOption.Rugby`
-  - ✨ `audio_option`
-    - `AudioOption.Default`
-    - `AudioOption.Haunted`
+    - `MultiBallMutator.One`
+    - `MultiBallMutator.Two`
+    - `MultiBallMutator.Four`
+    - `MultiBallMutator.Six`
+  - ✨ `max_time`
+    - `MaxTimeMutator.Default`
+    - `MaxTimeMutator.ElevenMinutes`
+  - ✨ `game_event`
+    - `GameEventMutator.Default`
+    - `GameEventMutator.Haunted`
+    - `GameEventMutator.Rugby`
+  - ✨ `audio`
+    - `AudioMutator.Default`
+    - `AudioMutator.Haunted`
   - 🛠 `max_score`
-    - ✨ `MaxScore.Seven`
-  - 🛠 `ball_type_option`
-    - ✨ `BallTypeOption.Beachball`
-    - ✨ `BallTypeOption.Anniversary`
-    - ✨ `BallTypeOption.Haunted`
-    - ✨ `BallTypeOption.Ekin`
-    - ✨ `BallTypeOption.SpookyCube`
-  - 🛠 `ball_weight_option`
-    - ✨ `BallWeightOption.Curve_Ball`
-    - ✨ `BallWeightOption.Beach_Ball_Curve`
-    - ✨ `BallWeightOption.Magnus_FutBall`
-  - 🛠 `ball_size_option`
-    - ✨ `BallSizeOption.Medium`
-  - 🛠 `ball_size_option`
-    - ✨ `BallBouncinessOption.LowishBounciness`
-  - 🛠 `rumble_option`
-    - ✨ `RumbleOption.Haunted_Ball_Beam`
-    - ✨ `RumbleOption.Tactical`
-    - ✨ `RumbleOption.BatmanRumble`
-  - 🛠 `boost_strength_option`
-    - ✨ `BoostStrengthOption.Five`
-  - 🛠 `gravity_option`
-    - ✨ `GravityOption.Reverse`
+    - ✨ `MaxScoreMutator.Seven`
+  - 🛠 `ball_type`
+    - ✨ `BallTypeMutator.Beachball`
+    - ✨ `BallTypeMutator.Anniversary`
+    - ✨ `BallTypeMutator.Haunted`
+    - ✨ `BallTypeMutator.Ekin`
+    - ✨ `BallTypeMutator.SpookyCube`
+  - 🛠 `ball_weight`
+    - ✨ `BallWeightMutator.CurveBall`
+    - ✨ `BallWeightMutator.BeachBallCurve`
+    - ✨ `BallWeightMutator.MagnusFutBall`
+  - 🛠 `ball_size`
+    - ✨ `BallSizeMutator.Medium`
+  - 🛠 `ball_size`
+    - ✨ `BallBouncinessMutator.LowishBounciness`
+  - 🛠 `rumble`
+    - ✨ `RumbleMutator.HauntedBallBeam`
+    - ✨ `RumbleMutator.Tactical`
+    - ✨ `RumbleMutator.BatmanRumble`
+  - 🛠 `boost_strength`
+    - ✨ `BoostStrengthMutator.Five`
+  - 🛠 `gravity`
+    - ✨ `GravityMutator.Reverse`
 
-### 🛠 `GameTickPacket`
+### 🛠 `GameTickPacket` -> `GamePacket`
 
 - 🛠 `game_cars` -> `players`
   - 🛠 `PlayerInfo`
@@ -665,7 +694,6 @@ There have been several changes to how you access data like field info, ball pre
     - ✨ `dodge_elapsed` - The time, in seconds, since the car last started dodging. Continues counting until the car lands on the ground.
     - ✨ `dodge_dir` - The (-pitch, yaw + roll) of the car when on the first frame of it's dodge.
     - ✨ `last_input` - The last controller input the player used.
-    - ✨ `last_spectated` - If the player was the last one to be watched by a spectator
     - ✨ `accolades` - A list of the accolades (as strings) the player earned in the previous tick. Here are some examples of different accolades:
       - `Win`, `Loss`, `TimePlayed`
       - `Shot`, `Assist`, `Center`, `Clear`, `PoolShot`
@@ -682,11 +710,11 @@ There have been several changes to how you access data like field info, ball pre
 - 🛠 `game_boosts` -> `boost_pads`
 - 🛠 `game_teams` -> `teams`
 - ⛔ `num_cars`, `num_boosts`, and `num_teams` have been removed due to them not being needed anymore.
-    - The length of the lists `players`, `boost_pads`, and `teams` are now limited to the number of cars and boosts in the match. Iterating over the lists until the end is now the proper way to access all the data.
+  - The length of the lists `players`, `boost_pads`, and `teams` are now limited to the number of cars and boosts in the match. Iterating over the lists until the end is now the proper way to access all the data.
 - 🛠 `ball` -> `balls` - `balls` is now a list, and RLBot officially supports multiple balls in a single match. However, there are also times in a normal game where this list has 0 items - it's recommended that this is checked for near the start of your logic, so your bot doesn't accidentally throw hundreds of errors.
 
   ```python
-  def get_output(self, packet: GameTickPacket) -> ControllerState:
+  def get_output(self, packet: GamePacket) -> ControllerState:
       if len(packet.balls) == 0:
           return ControllerState()
 
@@ -716,17 +744,18 @@ There have been several changes to how you access data like field info, ball pre
           item: Optional[BoxShape | SphereShape | CylinderShape]
       ```
 
-- 🛠 `game_info` - Several arguments have been replaced by `game_status`
+- 🛠 `game_info` -> `match_info`
+  - ✨ `last_spectated` - The index of the last player that was spectated. This value is the maximum a 32-bit unsigned integer can hold (4,294,967,295) if a player has not yet been spectated.
   - ⛔ `is_round_active`, `is_kickoff_pause`, and `is_match_ended`
-    - `is_round_active` is directly replaced by `game_status == GameStatus.Active`
-    - `is_kickoff_pause` is directly replaced by `game_status == GameStatus.Kickoff`
-    - `is_match_ended` is directly replaced by `game_status == GameStatus.Ended`
-  - ✨ `game_status` - The current state of the game. The options are:
-    - `GameStatus.Inactive` - The game is not running.
-    - `GameStatus.Countdown` - The 3.. 2.. 1.. countdown before the a kickoff.
-    - `GameStatus.Kickoff` - After the countdown, but before the game timer starts counting down again. Usually the timer resumes after the ball gets hit by a car.
-    - `GameStatus.Active` - Normal game play.
-    - `GameStatus.GoalScored` - A goal has been scored and the goal animation is playing.
-    - `GameStatus.Replay` - The goal replay is playing.
-    - `GameStatus.Paused` - The game is paused.
-    - `GameStatus.Ended` - The match finished and is on the end screen.
+    - `is_round_active` is directly replaced by `match_phase == MatchPhase.Active`
+    - `is_kickoff_pause` is directly replaced by `match_phase == MatchPhase.Kickoff`
+    - `is_match_ended` is directly replaced by `match_phase == MatchPhase.Ended`
+  - ✨ `match_phase` - The current state of the game. The options are:
+    - `MatchPhase.Inactive` - The game is not running.
+    - `MatchPhase.Countdown` - The 3.. 2.. 1.. countdown before the a kickoff.
+    - `MatchPhase.Kickoff` - After the countdown, but before the game timer starts counting down again. Usually the timer resumes after the ball gets hit by a car.
+    - `MatchPhase.Active` - Normal game play.
+    - `MatchPhase.GoalScored` - A goal has been scored and the goal animation is playing.
+    - `MatchPhase.Replay` - The goal replay is playing.
+    - `MatchPhase.Paused` - The game is paused.
+    - `MatchPhase.Ended` - The match finished and is on the end screen.
