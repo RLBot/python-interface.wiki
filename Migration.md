@@ -614,8 +614,8 @@ There have been several changes to how you access data like field info, ball pre
   - `Launcher.Epic` - Windows only - Start the game through the Epic Games Store.
     - No `launcher_arg` required anymore!
   - `Launcher.Custom` - Start the game through a custom method. Currently:
-    - `launcher_arg = ""` - The game will not be started by RLBot.
     - `launcher_arg = "legendary"` - Start the game through the Epic Games Store via the Legendary launcher. **Required to use EGS on Linux.**
+  - `Launcher.NoLaunch` - The game will not be started by RLBot.
 - ⛔ `game_map` - Use `game_map_upk` instead. If you don't know the file names:
 
   ```python
