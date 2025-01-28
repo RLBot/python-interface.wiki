@@ -11,6 +11,12 @@ get the same data that RLBot would.
 
 To see how TOML works, check out the [TOML spec](https://toml.io/en/).
 
+#### Automated conversion from v4 `cfg` to v5 `toml`
+
+Alternatively, to automate the conversion between the two formats, you can use this Python script: [VirxEC/python-interface/tests/cfg_to_toml.py](https://github.com/VirxEC/python-interface/blob/master/tests/cfg_to_toml.py)
+
+This script can then be used like this: `python cfg_to_toml necto.cfg necto.bot.toml`
+
 #### Bot & script config files
 
 There's a new naming convention for the toml files:
@@ -165,12 +171,6 @@ hat_paint_id = 0
 trails_paint_id = 12
 goal_explosion_paint_id = 12
 ```
-
-#### Automated conversion from v4 `cfg` to v5 `toml`
-
-Alternatively, to automate the conversion between the two formats, you can use this Python script: [VirxEC/python-interface/tests/cfg_to_toml.py](https://github.com/VirxEC/python-interface/blob/master/tests/cfg_to_toml.py)
-
-This script can then be used like this: `python cfg_to_toml necto.cfg necto.bot.toml`
 
 ### 🛠 `main.py`
 
