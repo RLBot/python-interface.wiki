@@ -15,7 +15,7 @@ To see how TOML works, check out the [TOML spec](https://toml.io/en/).
 
 Alternatively, to automate the conversion between the two formats, you can use this Python script: [VirxEC/python-interface/tests/cfg_to_toml.py](https://github.com/VirxEC/python-interface/blob/master/tests/cfg_to_toml.py)
 
-This script can then be used like this: `python cfg_to_toml necto.cfg necto.bot.toml`
+This script can then be used like this: `python cfg_to_toml.py necto.cfg necto.bot.toml`
 
 #### Bot & script config files
 
