@@ -35,7 +35,24 @@ In this example, the `draw_rect_2d` method is used.
 
 ## Rendering a large amount
 
-WIP section
+If you try rendering a lot of things at once, you will start to notice this message:
+`Too many bytes sent this tick, skipping message`
+
+There are a few ways to get around this.
+
+1. **Reduce the amount of things you are rendering.**
+  This is the most straightforward way to reduce the amount of bytes sent.
+  If you're rendering all 720 ball prediction slices, try only rendering 1 of 4 slices or so.
+2. **Use the `renderer.draw_polyline_3d` method.**
+  This method more efficiently sends a large amount of points to be drawn in a continuous line.
+3. **Avoid drawing every frame.**
+  If you only need to draw something once, don't draw it every frame.
+  When calling `start_rendering`, you can pass in a `group_id` string.
+  By default, the group id is just `"default"`.
+  _Old renders are only cleared when a new render with the same group id is sent._
+  Using this, you can send parts of your render every frame,
+  and that render will persist until the match ends
+  (or a new render from the same process gets sent with the same group id).
 
 ## The methods of renderer
 
