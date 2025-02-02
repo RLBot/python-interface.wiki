@@ -26,6 +26,8 @@ class RenderingTutorial(Bot):
         self.renderer.end_rendering()
 
         return controller
+
+# ...
 ```
 
 We can see here that every get_output call, the on-screen drawings get updated.
