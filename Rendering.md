@@ -59,10 +59,10 @@ There are a few ways to get around this.
 ### renderer.create_color and other colors
 
 ```python
-create_color(red: int, green: int, blue: int, alpha: int = 255) -> Color
+def create_color(red: int, green: int, blue: int, alpha: int = 255) -> Color: ...
 ```
 
-- red, green, blue, and alpha are integers between 0 and 255.
+- `red`, `green`, `blue`, and `alpha` are integers between `0` and `255`.
 
 This is used for creating colors that you can use for the other methods that draw on screen.
 The renderer also has a list of color methods that gives you the most common colors:
@@ -89,16 +89,16 @@ Lastly, there's the team_color method.
 Using this your bot renders with different colors depending on which team it is on.
 
 ```python
-team_color(team: int, alt_color: bool = False) -> Color
+def team_color(team: int, alt_color: bool = False) -> Color: ...
 ```
 
-- team - Index of a team (0 for blue, 1 for orange)
-- alt_color - (Optional, False by default) If True, the alternate team color will be used.
+- `team`: Index of a team (0 for blue, 1 for orange)
+- `alt_color`: (Optional, False by default) If True, the alternate team color will be used.
 
 ### renderer.draw_rect_2d
 
 ```python
-draw_rect_2d(
+def draw_rect_2d(
     self,
     x: float,
     y: float,
@@ -106,20 +106,20 @@ draw_rect_2d(
     height: float,
     color: Color,
     centered: bool = True,
-)
+): ...
 ```
 
-- x, y - The position of the rectangle. Range is from 0 to 1.
-  (0, 0) is the top left corner of the screen.
-- width, height - The size of the rectangle. Range is from 0 to 1.
-- color - The color of the rectangle.
-- centered - (Optional, True by default) If True, the rectangle will be drawn centered on the x and y coordinates.
-  Otherwise, the top left corner of the rectangle will be drawn on the x and y coordinates.
+- `x`, `y`: The position of the rectangle. Range is from `0` to `1`.
+  `(0, 0)` is the top left corner of the screen.
+- `width`, height: The size of the rectangle. Range is from `0` to `1`.
+- `color`: The color of the rectangle.
+- `centered`: (Optional, `True` by default) If `True`, the rectangle will be drawn centered on the `x` and `y` coordinates.
+  Otherwise, the top left corner of the rectangle will be drawn on the `x` and `y` coordinates.
 
 ### renderer.draw_string_2d
 
 ```python
-draw_string_2d(
+def draw_string_2d(
     self,
     text: str,
     x: float,
@@ -129,39 +129,39 @@ draw_string_2d(
     background: Color = Color(),
     h_align: TextHAlign = TextHAlign.Left,
     v_align: TextVAlign = TextVAlign.Top,
-)
+): ...
 ```
 
-- x, y - The position of the rectangle. Range is from 0 to 1.
-  (0, 0) is the top left corner of the screen.
-- scale - The size of the text. 1 is the "normal" size.
-- foreground - The color of the text.
-- background - (Optional) The color of the background of the text.
+- `x`, `y`: The position of the rectangle. Range is from `0` to `1`.
+  `(0, 0)` is the top left corner of the screen.
+- `scale`: The size of the text. `1` is the "normal" size.
+- `foreground`: The color of the text.
+- `background`: (Optional) The color of the background of the text.
   Transparent by default.
-- h_align - (Optional) The horizontal alignment of the text. Default is left.
-- v_align - (Optional) The vertical alignment of the text. Default is top.
+- `h_align`: (Optional) The horizontal alignment of the text. Default is `Left`.
+- `v_align`: (Optional) The vertical alignment of the text. Default is `Top`.
 
 ### renderer.draw_rect_3d
 
 ```python
-draw_rect_3d(
+def draw_rect_3d(
     self,
     anchor: RenderAnchor | BallAnchor | CarAnchor | Vector3,
     width: float,
     height: float,
     color: Color,
-)
+): ...
 ```
 
-- anchor - The position of the rectangle.
-  Can be a RenderAnchor, BallAnchor, CarAnchor, or Vector3.
-- width, height - The size of the rectangle.
-- color - The color of the rectangle.
+- `anchor`: The position of the rectangle.
+  Can be a `RenderAnchor`, `BallAnchor`, `CarAnchor`, or `Vector3`.
+- `width`, `height`: The size of the rectangle.
+- `color`: The color of the rectangle.
 
 ### renderer.draw_string_3d
 
 ```python
-draw_string_3d(
+def draw_string_3d(
     self,
     text: str,
     anchor: RenderAnchor | BallAnchor | CarAnchor | Vector3,
@@ -170,45 +170,45 @@ draw_string_3d(
     background: Color = Color(),
     h_align: TextHAlign = TextHAlign.Left,
     v_align: TextVAlign = TextVAlign.Top,
-)
+): ...
 ```
 
-- text - The text to draw.
-- anchor - The position of the text.
-  Can be a RenderAnchor, BallAnchor, CarAnchor, or Vector3.
-- scale - The size of the text. 1 is the "normal" size.
-- foreground - The color of the text.
-- background - (Optional) The color of the background of the text.
+- `text`: The text to draw.
+- `anchor`: The position of the text.
+  Can be a `RenderAnchor`, `BallAnchor`, `CarAnchor`, or `Vector3`.
+- `scale`: The size of the text. `1` is the "normal" size.
+- `foreground`: The color of the text.
+- `background`: (Optional) The color of the background of the text.
   Transparent by default.
-- h_align - (Optional) The horizontal alignment of the text. Default is left.
-- v_align - (Optional) The vertical alignment of the text. Default is top.
+- `h_align`: (Optional) The horizontal alignment of the text. Default is `Left`.
+- `v_align`: (Optional) The vertical alignment of the text. Default is `Top`.
 
 ### renderer.draw_line_3d
 
 ```python
-draw_line_3d(
+def draw_line_3d(
     self,
     start: RenderAnchor | BallAnchor | CarAnchor | Vector3,
     end: RenderAnchor | BallAnchor | CarAnchor | Vector3,
     color: Color,
-)
+): ...
 ```
 
-- start - The start of the line.
-  Can be a RenderAnchor, BallAnchor, CarAnchor, or Vector3.
-- end - The end of the line.
-  Can be a RenderAnchor, BallAnchor, CarAnchor, or Vector3.
-- color - The color of the line.
+- `start`: The start of the line.
+  Can be a `RenderAnchor`, `BallAnchor`, `CarAnchor`, or `Vector3`.
+- `end`: The end of the line.
+  Can be a `RenderAnchor`, `BallAnchor`, `CarAnchor`, or `Vector3`.
+- `color`: The color of the line.
 
 ### renderer.draw_polyline_3d
 
 ```python
-draw_polyline_3d(
+def draw_polyline_3d(
     self,
     points: Sequence[Vector3],
     color: Color,
-)
+): ...
 ```
 
-- points - A list of Vector3s that make up the polyline.
-- color - The color of the polyline.
+- `points`: A list of `Vector3`s that make up the polyline.
+- `color`: The color of the polyline.

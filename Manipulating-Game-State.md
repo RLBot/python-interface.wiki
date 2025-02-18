@@ -30,16 +30,36 @@ ball_state = DesiredBallState(Physics(location=Vector3(0, 0, None)))
 
 match_info = DesiredMatchInfo(world_gravity_z=700, game_speed=0.8)
 
-self.set_game_state(balls={0: ball_state}, cars={self.index: car_state}, game_info=match_info)
+self.set_game_state(balls={0: ball_state}, cars={self.index: car_state}, match_info)
 ```
 
 With the above code:
 
-* The bot will fling itself upward with its front pointed to the ceiling.
-* The ball will warp to the middle of the field but without altering its z position.
-* The world gravity will act weakly upwards. Note: Setting gravity to 0 will reset the gravity to normal settings. If you want to disable gravity, set the gravity to something very small like 0.0001.
-* The game's speed will be reduced to 80% of the normal speed.
+- The bot will fling itself upward with its front pointed to the ceiling.
+- The ball will warp to the middle of the field but without altering its z position.
+- The world gravity will act weakly upwards. Note: Setting gravity to 0 will reset the gravity to normal settings. If you want to disable gravity, set the gravity to something very small like 0.0001.
+- The game's speed will be reduced to 80% of the normal speed.
 
 A `None` means that the property will not be changed. For example, in the above example the ball's X and Y locations will be set to 0, but the Z will be untouched.
 
 **Warning:** Setting gravity and game speed every frame will likely cause your game to lag! It is strongly recommended you only set them when required (e.g. only at the start of the game).
+
+## Definition of `set_game_state`
+
+Sets the game to the desired state.
+Through this it is possible to manipulate the position, velocity, and rotations of cars and balls, and more.
+
+```python
+def set_game_state(
+    self,
+    balls: dict[int, DesiredBallState] = {},
+    cars: dict[int, DesiredCarState] = {},
+    match_info: Optional[DesiredMatchInfo] = None,
+    commands: list[str] = [],
+): ...
+```
+
+- `balls`: A mapping of the ball index to the state that the specified ball should take.
+- `cars`: A mapping of the car index to the state that the specified ball should take.
+- `match_info`: Allows for the things like the game speed to be changed.
+- `commands`: A list of console commands to send to Rocket League. See [this wiki page](https://wiki.rlbot.org/v5/framework/console-commands/) for more info and a list of commands.

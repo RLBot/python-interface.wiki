@@ -110,7 +110,7 @@ def handle_match_comm(
     content: bytes,
     display: Optional[str],
     team_only: bool,
-):
+): ...
 ```
 
 - `index`: The sender's index.
