@@ -6,7 +6,7 @@ it does not account for any other objects like cars.
 
 ## Example
 
-Assume the following is written in a bots get_output() function.
+Assume the following is written in a bot or script's get_output() function.
 It prints all the predicted locations of the ball.
 
 ```python
