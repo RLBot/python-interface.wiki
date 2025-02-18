@@ -4,6 +4,22 @@ This feature gives you the predicted ball path of the next 6 seconds.
 While it accounts for the geometry of the field,
 it does not account for any other objects like cars.
 
+## Example
+
+Assume the following is written in a bots get_output() function.
+It prints all the predicted locations of the ball.
+
+```python
+from rlbot.flat import BallPrediction
+
+# ...
+
+for slice in self.ball_prediction.slices:
+    self.logger.info(f"Ball position at {slice.game_seconds} seconds: {slice.physics.location}")
+
+# ...
+```
+
 ## BallPrediction definition
 
 ### Simplified
@@ -92,20 +108,3 @@ class BallPrediction:
     def __str__(self) -> str: ...
     def __repr__(self) -> str: ...
 ```
-
-## Example
-
-Assume the following is written in a bots get_output() function.
-It prints all the predicted locations of the ball.
-
-```python
-from rlbot.flat import BallPrediction
-
-# ...
-
-for slice in self.ball_prediction.slices:
-    self.logger.info(f"Ball position at {slice.game_seconds} seconds: {slice.physics.location}")
-
-# ...
-```
-
