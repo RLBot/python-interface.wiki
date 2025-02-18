@@ -9,3 +9,5 @@ It provides values from the game like the car and ball positions, and sends back
 
 See this video tutorial on YouTube for a quick start guide:
 <https://www.youtube.com/watch?v=GLqvodQ942A>
+
+Official Python example bot: <https://github.com/VirxEC/rlbot-python-example>
