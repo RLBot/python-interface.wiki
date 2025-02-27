@@ -189,7 +189,7 @@ class MyBot(Bot):
     def initialize(self):
         """
         Called for all heaver initialization that needs to happen.
-        Field info (`self.field_info`) and match settings (`self.match_settings`) are fully loaded at this point, and won't return garbage data.
+        Field info (`self.field_info`) and match settings (`self.match_config`) are fully loaded at this point, and won't return garbage data.
 
         `self.index`, `self.team`, and `self.name` are also available.
         """
