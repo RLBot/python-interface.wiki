@@ -111,7 +111,7 @@ def draw_rect_2d(
 
 - `x`, `y`: The position of the rectangle. Range is from `0` to `1`.
   `(0, 0)` is the top left corner of the screen.
-- `width`, height: The size of the rectangle. Range is from `0` to `1`.
+- `width`, `height`: The size of the rectangle. Range is from `0` to `1`.
 - `color`: The color of the rectangle.
 - `centered`: (Optional, `True` by default) If `True`, the rectangle will be drawn centered on the `x` and `y` coordinates.
   Otherwise, the top left corner of the rectangle will be drawn on the `x` and `y` coordinates.
