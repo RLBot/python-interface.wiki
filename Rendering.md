@@ -65,7 +65,7 @@ def create_color(red: int, green: int, blue: int, alpha: int = 255) -> Color: ..
 - `red`, `green`, `blue`, and `alpha` are integers between `0` and `255`.
 
 This is used for creating colors that you can use for the other methods that draw on screen.
-The renderer also has a list of color methods that gives you the most common colors:
+The renderer also has various attributes that gives you the most common colors:
 
 ```python
 renderer.transparent
