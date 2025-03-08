@@ -30,7 +30,7 @@ class RenderingTutorial(Bot):
 # ...
 ```
 
-We can see here that every get_output call, the on-screen drawings get updated.
+We can see here that upon every call of `get_output`, the on-screen drawings get updated.
 In this example, the `draw_rect_2d` method is used.
 
 ## Rendering a large amount
