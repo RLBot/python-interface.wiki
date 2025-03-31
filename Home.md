@@ -12,4 +12,4 @@ Additional, non python-specific information can be found here: <https://wiki.rlb
 See this video tutorial on YouTube for a quick start guide:
 <https://www.youtube.com/watch?v=GLqvodQ942A>
 
-Official Python example bot: <https://github.com/VirxEC/rlbot-python-example>
+Official Python example bot: <https://github.com/RLBot/python-example>
