@@ -92,6 +92,7 @@ tags = []
     - `hoops`
     - `dropshot`
     - `snow-day`
+    - `rumble`
     - `spike-rush`
     - `heatseaker`
     - `memebot`
