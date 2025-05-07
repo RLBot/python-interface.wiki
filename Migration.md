@@ -94,7 +94,7 @@ tags = []
     - `snow-day`
     - `rumble`
     - `spike-rush`
-    - `heatseaker`
+    - `heatseeker`
     - `memebot`
 
 #### Loadout config files
