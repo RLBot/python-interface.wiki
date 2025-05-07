@@ -1,8 +1,10 @@
-# Quick Chat
+## Quick chats have been replaced
 
 In RLBot v5, quick chats have been replaced with [Match Comms](https://github.com/RLBot/python-interface/wiki/Match-Comm).
 
-However, if you're looking to migrate your quick chat code to match comms, the following maps the various v4 quick chats to text:
+## Old quick chats to strings
+
+If you're looking to migrate your quick chat code to match comms, the following maps the various v4 quick chats to text:
 
 ```python
 from enum import IntEnum
