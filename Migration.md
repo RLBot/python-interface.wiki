@@ -557,18 +557,18 @@ There have been several changes to how you access data like field info, ball pre
   - 🛠 `demolish`
     - ✨ `DemolishMutator.OnBallContact`
     - ✨ `DemolishMutator.OnBallContactFF`
-  -✨ `ball_gravity`
+  - ✨ `ball_gravity`
     - ✨ `BallGravityMutator.Default`
     - ✨ `BallGravityMutator.Low`
     - ✨ `BallGravityMutator.High`
     - ✨ `BallGravityMutator.SuperHigh`
-  -✨ `territory`
+  - ✨ `territory`
     - ✨ `TerritoryMutator.Off`
     - ✨ `TerritoryMutator.Territory`
-  -✨ `stale_ball`
+  - ✨ `stale_ball`
     - ✨ `StaleBallMutator.Unlimited`
     - ✨ `StaleBallMutator.ThirtySeconds`
-  -✨ `jump`
+  - ✨ `jump`
     - ✨ `JumpMutator.Default`
     - ✨ `JumpMutator.Grounded`
     - ✨ `JumpMutator.Two`
@@ -576,12 +576,12 @@ There have been several changes to how you access data like field info, ball pre
     - ✨ `JumpMutator.Four`
     - ✨ `JumpMutator.Unlimited`
     - ✨ `JumpMutator.NoJump`
-  -✨ `dodge_timer`
+  - ✨ `dodge_timer`
     - ✨ `DodgeTimerMutator.OnePointTwentyFiveSeconds`
     - ✨ `DodgeTimerMutator.TwoSeconds`
     - ✨ `DodgeTimerMutator.ThreeSeconds`
     - ✨ `DodgeTimerMutator.Unlimited`
-  -✨ `input_restriction`
+  - ✨ `input_restriction`
     - ✨ `InputRestrictionMutator.Default`
     - ✨ `InputRestrictionMutator.Backwards`
 
