@@ -516,12 +516,26 @@ There have been several changes to how you access data like field info, ball pre
     - `AudioMutator.Haunted`
   - 🛠 `max_score`
     - ✨ `MaxScoreMutator.Seven`
+    - ✨ `MaxScoreMutator.TenGoals`
+    - ✨ `MaxScoreMutator.TwentyGoals`
+    - ✨ `MaxScoreMutator.ThirtyGoals`
+    - ✨ `MaxScoreMutator.FortyGoals`
+    - ✨ `MaxScoreMutator.FiftyGoals`
+    - ✨ `MaxScoreMutator.SixtyGoals`
+    - ✨ `MaxScoreMutator.SeventyGoals`
+    - ✨ `MaxScoreMutator.EightyGoals`
+    - ✨ `MaxScoreMutator.NinetyGoals`
+    - ✨ `MaxScoreMutator.HundredGoals`
   - 🛠 `ball_type`
     - ✨ `BallTypeMutator.Beachball`
     - ✨ `BallTypeMutator.Anniversary`
     - ✨ `BallTypeMutator.Haunted`
     - ✨ `BallTypeMutator.Ekin`
     - ✨ `BallTypeMutator.SpookyCube`
+    - ✨ `BallTypeMutator.Egg`
+    - ✨ `BallTypeMutator.PlayerSeeking`
+    - ✨ `BallTypeMutator.Dropshot`
+    - ✨ `BallTypeMutator.ScoreAbsorb`
   - 🛠 `ball_weight`
     - ✨ `BallWeightMutator.CurveBall`
     - ✨ `BallWeightMutator.BeachBallCurve`
@@ -529,15 +543,47 @@ There have been several changes to how you access data like field info, ball pre
   - 🛠 `ball_size`
     - ✨ `BallSizeMutator.Medium`
   - 🛠 `ball_size`
-    - ✨ `BallBouncinessMutator.LowishBounciness`
+    - ✨ `BallBouncinessMutator.Lowish`
   - 🛠 `rumble`
     - ✨ `RumbleMutator.HauntedBallBeam`
     - ✨ `RumbleMutator.Tactical`
     - ✨ `RumbleMutator.BatmanRumble`
+    - ✨ `RumbleMutator.GrapplingOnly`
+    - ✨ `RumbleMutator.HaymakerOnly`
   - 🛠 `boost_strength`
     - ✨ `BoostStrengthMutator.Five`
   - 🛠 `gravity`
     - ✨ `GravityMutator.Reverse`
+  - 🛠 `demolish`
+    - ✨ `DemolishMutator.OnBallContact`
+    - ✨ `DemolishMutator.OnBallContactFF`
+  -✨ `ball_gravity`
+    - ✨ `BallGravityMutator.Default`
+    - ✨ `BallGravityMutator.Low`
+    - ✨ `BallGravityMutator.High`
+    - ✨ `BallGravityMutator.SuperHigh`
+  -✨ `territory`
+    - ✨ `TerritoryMutator.Off`
+    - ✨ `TerritoryMutator.Territory`
+  -✨ `stale_ball`
+    - ✨ `StaleBallMutator.Unlimited`
+    - ✨ `StaleBallMutator.ThirtySeconds`
+  -✨ `jump`
+    - ✨ `JumpMutator.Default`
+    - ✨ `JumpMutator.Grounded`
+    - ✨ `JumpMutator.Two`
+    - ✨ `JumpMutator.Three`
+    - ✨ `JumpMutator.Four`
+    - ✨ `JumpMutator.Unlimited`
+    - ✨ `JumpMutator.NoJump`
+  -✨ `dodge_timer`
+    - ✨ `DodgeTimerMutator.OnePointTwentyFiveSeconds`
+    - ✨ `DodgeTimerMutator.TwoSeconds`
+    - ✨ `DodgeTimerMutator.ThreeSeconds`
+    - ✨ `DodgeTimerMutator.Unlimited`
+  -✨ `input_restriction`
+    - ✨ `InputRestrictionMutator.Default`
+    - ✨ `InputRestrictionMutator.Backwards`
 
 ### 🛠 `GameTickPacket` -> `GamePacket`
 
