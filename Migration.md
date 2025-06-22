@@ -12,7 +12,7 @@ Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
 - 🛠 `Script`
   - 🛠 Renamed `spawn_id` to `script_id`
 - 🛠 `Bot`/`Hivemind`/`Script`
-  - ✨ Added `self.can_render` - `True` if the bots can render, `False` if rendering has been disabled for this bot
+  - ✨ Added `self.can_render` - `True` if this agent can render, `False` if rendering has been disabled
   - ✨ Added `update_rendering_status`, which lets you request for rendering to be enabled. Does nothing if rendering is set to `DebugRendering.AlwaysOff`. If the status of this agent is successfully updated, `self.can_render` will change.
     ```python
     def update_rendering_status(
