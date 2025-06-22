@@ -1,6 +1,31 @@
-## RLBot v4 to v5
-
 Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
+
+## RLBot v5.beta.6 to v5.beta.7
+
+- 🛠 `GameMode`
+  - 🛠 Renamed `GameMode.Soccer` to `GameMode.Soccar`
+  - 🛠 Renamed `GameMode.Hockey` to `GameMode.Snowday`
+- 🛠 `Bot`
+  - 🛠 Renamed `spawn_id` to `player_id`
+- 🛠 `Hivemind`
+  - 🛠 Renamed `spawn_ids` to `player_ids`
+- 🛠 `Script`
+  - 🛠 Renamed `spawn_id` to `script_id`
+- 🛠 `Bot`/`Hivemind`/`Script`
+  - ✨ Added `self.can_render` - `True` if the bots can render, `False` if rendering has been disabled for this bot
+  - ✨ Added `update_rendering_status`, which lets you request for rendering to be enabled. Does nothing if rendering is set to `DebugRendering.AlwaysOff`. If the status of this agent is successfully updated, `self.can_render` will change.
+    ```python
+    def update_rendering_status(
+        self,
+        status: bool,
+        index: Optional[int] = None,
+        is_bot: bool = True,
+    ):
+    ```
+- 🛠 `load_player_config` is now only for loading `CustomBot` type players
+- ✨ `load_psyonix_config` has been added for loading `PsyonixBot` type players
+
+## RLBot v4 to v5
 
 ### 🛠 `.cfg` -> `.toml`
 
@@ -466,9 +491,10 @@ There have been several changes to how you access data like field info, ball pre
 - ⛔ `num_boosts` and `num_goals` have been removed due to them not being needed anymore.
   - The length of the lists `boost_pads` and `goals` are now limited to the number of boosts and goals on the field. Iterating over the lists until the end is now the proper way to access all the data.
 
-### 🛠 `MatchSettings`
+### 🛠 `MatchSettings` -> `MatchConfiguration`
 
-- ✨ `auto_start_bots` - Whether or not RLBot should automatically start the bots & scripts. If set to `False`, they will not start until the user manually starts them - HOWEVER, the match will start IMMEDIATELY and will not wait for the bots to connect!
+- ✨ `auto_start_agents` - Whether or not RLBot should automatically start the bots & scripts. If set to `False`, they will not start until the user manually starts them.
+- ✨ `wait_for_agents` - Whether or not RLBot should automatically start the bots & scripts. If set to `False`, they will not start until the user manually starts them.
 - ✨ `script_configurations` - The scripts that are running in the match.
 - ✨ `freeplay` - Whether or not to start the match in Freeplay instead of a normal Exhibition match. May be useful for testing purposes.
 - ✨ `launcher` & `launcher_arg` - How RLBot should start the game. The options are:
@@ -477,7 +503,8 @@ There have been several changes to how you access data like field info, ball pre
   - `Launcher.Epic` - Windows only - Start the game through the Epic Games Store.
     - No `launcher_arg` required anymore!
   - `Launcher.Custom` - Start the game through a custom method. Currently:
-    - `launcher_arg = "legendary"` - Start the game through the Epic Games Store via the Legendary launcher. **Required to use EGS on Linux.**
+    - `launcher_arg = "legendary"` - Start the game through the Epic Games Store via the Legendary launcher.
+    - `launcher_arg = "heroic"` - Start the game through the Heroic Launcher.
   - `Launcher.NoLaunch` - The game will not be started by RLBot.
 - ⛔ `game_map` - Use `game_map_upk` instead. If you don't know the file names:
 
