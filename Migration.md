@@ -24,6 +24,9 @@ Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
     ```
 - 🛠 `load_player_config` is now only for loading `CustomBot` type players
 - ✨ `load_psyonix_config` has been added for loading `PsyonixBot` type players
+- 🛠 Reworked `PlayerConfiguration` -
+  Most values are now contained in `variety: PlayerClass`.
+  [See the definition of `PlayerConfiguration`](https://github.com/RLBot/flatbuffers-schema/blob/488b414e2a046c15cd394c1fd4788fdc9074cefe/schema/matchconfig.fbs#L62-L76)
 
 ## RLBot v4 to v5
 
