@@ -2,7 +2,7 @@ Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
 
 ## Python interface beta 48 to beta 49
 
-- ⛔ Deprecated `spawn_id` properties have been removed
+- ⛔ Deprecated `spawn_id` properties have been removed - see the [RLBot v5.beta.6 to v5.beta.7 migration guide](https://github.com/RLBot/python-interface/wiki/Migration#rlbot-v5beta6-to-v5beta7)
 - 🛠 Type unions like `CollisionShape` and `PlayerClass` have been collapsed into their parent classes
 
   - Example with `BallInfo`:
