@@ -1,5 +1,47 @@
 Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
 
+## Python interface beta 48 to beta 49
+
+- ⛔ Deprecated `spawn_id` properties have been removed
+- 🛠 Type unions like `CollisionShape` and `PlayerClass` have been collapsed into their parent classes
+
+  - Example with `BallInfo`:
+    
+    The type of `shape` used to be `CollisionShape`, and its type is now `BoxShape | CylinderShape | SphereShape`.
+
+    Beta 48:
+
+    ```python
+    def handle_packet(self, packet: flat.GamePacket):
+        print(packet.balls[0].shape.item)
+    ```
+
+    Beta 49:
+
+    ```python
+    def handle_packet(self, packet: flat.GamePacket):
+        print(packet.balls[0].shape)
+    ```
+
+- 🛠 Class variables with the type `Float` are now directly `float | None`
+  - Example with `DesiredMatchInfo`:
+
+    Beta 48:
+
+    ```python
+    match_info = flat.DesiredMatchInfo()
+    match_info.world_gravity_z = flat.Float(-650)
+    match_info.game_speed.val += 1
+    ```
+
+    Beta 49:
+
+    ```python
+    match_info = flat.DesiredMatchInfo()
+    match_info.world_gravity_z = -650
+    match_info.game_speed += 1
+    ```
+
 ## RLBot v5.beta.6 to v5.beta.7
 
 - 🛠 `GameMode`
@@ -631,7 +673,7 @@ There have been several changes to how you access data like field info, ball pre
     - ✨ `dodge_timeout` - A countdown, in seconds, until the dodge expires. Starts counting down after the car releases jump. `-1` otherwise.
     - ✨ `has_dodged` - A compliment to `has_double_jumped`, this is `True` or `False` depending on if the player has dodged since it last touched the ground.
     - ✨ `dodge_elapsed` - The time, in seconds, since the car last started dodging. Continues counting until the car lands on the ground.
-    - ✨ `dodge_dir` - The (-pitch, yaw + roll) of the car when on the first frame of it's dodge.
+    - ✨ `dodge_dir` - The (-pitch, yaw + roll) of the car when from the first frame of its dodge.
     - ✨ `last_input` - The last controller input the player used.
     - ✨ `accolades` - A list of the accolades (as strings) the player earned in the previous tick. Here are some examples of different accolades:
       - `Win`, `Loss`, `TimePlayed`
@@ -676,11 +718,10 @@ There have been several changes to how you access data like field info, ball pre
           cylinder: CylinderShape
       ```
 
-    - New `shape` type:
+    - The new `shape` is just a union of the possible types:
 
       ```python
-      class CollisionShape:
-          item: Optional[BoxShape | SphereShape | CylinderShape]
+      shape: BoxShape | SphereShape | CylinderShape
       ```
 
 - 🛠 `game_info` -> `match_info`
