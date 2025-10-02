@@ -60,7 +60,7 @@ Legend: ✨=new, 🛠=reworked/changed, ⛔=removed
     def update_rendering_status(
         self,
         status: bool,
-        index: Optional[int] = None,
+        index: int | None = None,
         is_bot: bool = True,
     ):
     ```
@@ -287,7 +287,7 @@ if __name__ == "__main__":
 
 There have been several changes to how you access data like field info, ball prediction, etc.
 
-- 🛠 `def __init__(self, name: str, team: int, index: int)` -> `def __init__(self, default_agent_id: Optional[str] = None)`
+- 🛠 `def __init__(self, name: str, team: int, index: int)` -> `def __init__(self, default_agent_id: str | None = None)`
   - These variables are no longer known at this time.
   - `default_agent_id` - Use this hardcoded value if the environment variable `RLBOT_AGENT_ID` is not set. This is useful when manually starting the bot, as only running `python bot.py` is required. If `None`, your bot will still require the environment variable `RLBOT_AGENT_ID`. An example of setting the default agent id:
 
@@ -385,7 +385,7 @@ There have been several changes to how you access data like field info, ball pre
       self,
       balls: dict[int, DesiredBallState] = {},
       cars: dict[int, DesiredCarState] = {},
-      match_info: Optional[DesiredMatchInfo] = None,
+      match_info: DesiredMatchInfo | None = None,
       commands: list[ConsoleCommand] = [],
   )
   ```
@@ -417,7 +417,7 @@ There have been several changes to how you access data like field info, ball pre
         index: int,
         team: int,
         content: bytes,
-        display: Optional[str],
+        display: str | None,
         team_only: bool,
     ):
         # Be careful with `content`, it can be anything! Make sure to validate it before using it.
@@ -425,7 +425,7 @@ There have been several changes to how you access data like field info, ball pre
         self.logger.info(f"Received match communication from index {index}! {display}")
     ```
 
-  - `def send_quick_chat(self, team_only: bool, quick_chat: QuickChats)` -> `def send_match_comm(self, content: bytes, display: Optional[str] = None, team_only: bool = False)` - Example:
+  - `def send_quick_chat(self, team_only: bool, quick_chat: QuickChats)` -> `def send_match_comm(self, content: bytes, display: str | None = None, team_only: bool = False)` - Example:
 
     ```python
     from rlbot.flat import *
