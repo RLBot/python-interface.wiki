@@ -19,14 +19,14 @@ from rlbot.flat import DesiredBallState, DesiredCarState, DesiredMatchInfo, Desi
 
 car_state = DesiredCarState(
     boost_amount=87, 
-    physics=Physics(
-        velocity=Vector3(z=500),
-        rotation=Rotator(math.pi / 2, 0, 0),
-        angular_velocity=Vector3(0, 0, 0)
+    physics=DesiredPhysics(
+        velocity=Vector3Partial(z=500),
+        rotation=RotatorPartial(math.pi / 2, 0, 0),
+        angular_velocity=Vector3Partial(0, 0, 0)
     )
 )
 
-ball_state = DesiredBallState(Physics(location=Vector3(0, 0, None)))
+ball_state = DesiredBallState(DesiredPhysics(location=Vector3Partial(0, 0, None)))
 
 match_info = DesiredMatchInfo(world_gravity_z=700, game_speed=0.8)
 
