@@ -6,16 +6,16 @@ it does not account for any other objects like cars.
 
 ## Example
 
-Assume the following is written in a bot or script's get_output() function.
-It prints all the predicted locations of the ball.
+Use `self.ball_prediction` inside a bot's `get_output` method or a script's `handle_packet` method.
+This example prints all predicted ball locations for the next 6 seconds.
 
 ```python
-from rlbot.flat import BallPrediction
-
 # ...
 
-for slice in self.ball_prediction.slices:
-    self.logger.info(f"Ball position at {slice.game_seconds} seconds: {slice.physics.location}")
+for ball_slice in self.ball_prediction.slices:
+    self.logger.info(
+        f"Ball position at {ball_slice.game_seconds} seconds: {ball_slice.physics.location}"
+    )
 
 # ...
 ```

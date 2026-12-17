@@ -22,7 +22,7 @@ if __name__ == "__main__":
 
 This is just a simple example that spams "I got it!" to the screen for a human to read.
 
-The method `send_match_comm` exists in the `Bot` class, so our `QuickChatExampleAgent` automatically inherits this class method when deriving from `Bot`.
+The method `send_match_comm` exists in `Bot`, `Script`, and `Hivemind`, so our `QuickChatExampleAgent` automatically inherits this method when deriving from `Bot`.
 
 The empty content (the `b""`) part of the messages means that other bots will likely ignore it.
 A standard format for this field like TMCP should be used for this, but the field can contain any information at all. ***It does not have to be valid text.***
@@ -43,7 +43,7 @@ class QuickChatExampleAgent(Bot):
         index: int,
         team: int,
         content: bytes,
-        display: Optional[str],
+        display: str | None,
         team_only: bool,
     ):
         if display is None:
@@ -73,7 +73,7 @@ Emits a match communication message to other bots and scripts.
   def send_match_comm(
       self,
       content: bytes,
-      display: Optional[str] = None,
+      display: str | None = None,
       team_only: bool = False
   ): ...
   ```
@@ -85,7 +85,7 @@ Emits a match communication message to other bots and scripts.
       self,
       index: int,
       content: bytes,
-      display: Optional[str] = None,
+      display: str | None = None,
       team_only: bool = False,
   ): ...
   ```
@@ -108,7 +108,7 @@ def handle_match_comm(
     index: int,
     team: int,
     content: bytes,
-    display: Optional[str],
+    display: str | None,
     team_only: bool,
 ): ...
 ```
@@ -118,7 +118,7 @@ def handle_match_comm(
   - If `team` is `2`: This is the index of the script in `self.match_config.script_configurations`.
 - `team`: The team that the sender is from. `0` for blue, `1` for orange, and `2` for scripts.
 - `content`: The content of the message containing arbitrary data.
-- `display`: The message that is ebing displayed in the game in "quick chat", or `None` if nothing was displayed.
+- `display`: The message that is being displayed in the game in "quick chat", or `None` if nothing was displayed.
 - `team_only`: If True, only your team (blue/orange) received this message. For scripts, this means only other scripts.
 
 ## A realistic example

@@ -9,6 +9,8 @@ Additional, non python-specific information can be found here: <https://wiki.rlb
 
 ## Getting started with v5 and Python
 
+RLBot v5 requires Python 3.11 or newer.
+
 See this video tutorial on YouTube for a quick start guide:
 <https://www.youtube.com/watch?v=GLqvodQ942A>
 
